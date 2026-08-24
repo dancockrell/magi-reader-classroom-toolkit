@@ -1,0 +1,1117 @@
+[
+ {
+  "id": "g_hello",
+  "voice": "wren",
+  "text": "Oh good, you came. I've been saving this one. Punch your number in so your teacher knows it was you, and then pick how you want to start. Or read it on your own — I don't mind."
+ },
+ {
+  "id": "g_pass1",
+  "voice": "wren",
+  "text": "First time you just watch. Don't take notes. Don't try to be clever about it. I'll read, you sit there. …And don't talk over the good bit, I'll know."
+ },
+ {
+  "id": "g_pass2",
+  "voice": "wren",
+  "text": "Okay, round two. Before each part I'll tell you one thing to look for, then I'll ask you about that exact thing. It's not a trap. I just want to know you're still with me."
+ },
+ {
+  "id": "g_pass3",
+  "voice": "wren",
+  "text": "Last one, and this is the real one. You write. Actual sentences, your own words. Your teacher reads every single one of these, so — you know. Try."
+ },
+ {
+  "id": "g_end1",
+  "voice": "wren",
+  "text": "That's all of it. Now we go back through slowly, and this time I get to talk. Best part."
+ },
+ {
+  "id": "g_end2",
+  "voice": "wren",
+  "text": "Fine, that was good. Now the hard one — your words, not my four options."
+ },
+ {
+  "id": "g_end3",
+  "voice": "wren",
+  "text": "Done. Three times through. Most grown-ups have never finished it once, so."
+ },
+ {
+  "id": "g_praise0",
+  "voice": "wren",
+  "text": "Yes! Told you."
+ },
+ {
+  "id": "g_praise1",
+  "voice": "wren",
+  "text": "Right. Good."
+ },
+ {
+  "id": "g_praise2",
+  "voice": "wren",
+  "text": "See, you were listening."
+ },
+ {
+  "id": "g_praise3",
+  "voice": "wren",
+  "text": "Correct. Obviously."
+ },
+ {
+  "id": "g_praise4",
+  "voice": "wren",
+  "text": "That's the one."
+ },
+ {
+  "id": "g_praise5",
+  "voice": "wren",
+  "text": "Good — that's the bit that matters."
+ },
+ {
+  "id": "g_nudge0",
+  "voice": "wren",
+  "text": "No — go back and look."
+ },
+ {
+  "id": "g_nudge1",
+  "voice": "wren",
+  "text": "Nope. Read it again, properly."
+ },
+ {
+  "id": "g_nudge2",
+  "voice": "wren",
+  "text": "Wrong, but keep going."
+ },
+ {
+  "id": "g_nudge3",
+  "voice": "wren",
+  "text": "It's literally in the line. Have another look."
+ },
+ {
+  "id": "g_pre0",
+  "voice": "wren",
+  "text": "Right. This is The Raven. Eighteen forty-five. One man, one room, one night, and a bird that only knows one word."
+ },
+ {
+  "id": "g_pre1",
+  "voice": "wren",
+  "text": "It is the most famous poem America ever produced, and people have been ripping it off for a hundred and eighty years. You'll see why in about four minutes."
+ },
+ {
+  "id": "g_pre2",
+  "voice": "wren",
+  "text": "The man who wrote it was Edgar Allan Poe. Orphan, soldier under a fake name, invented the detective story, married his cousin, watched her die of the same illness that took his mother."
+ },
+ {
+  "id": "g_pre3",
+  "voice": "wren",
+  "text": "So when you get to the part about a woman he can't stop thinking about — he isn't making that bit up. That's the thing I want you to hold on to."
+ },
+ {
+  "id": "g_pre4",
+  "voice": "wren",
+  "text": "Okay. Quiet now. You don't have to do anything — I'll read, the pictures will move, and the lines come up as we go."
+ },
+ {
+  "id": "g_pre5",
+  "voice": "wren",
+  "text": "I'm going to sit here and watch it with you. Try not to talk to me during the good bits."
+ },
+ {
+  "id": "n_poe_0",
+  "voice": "narrator",
+  "text": "He was born in Boston in eighteen-oh-nine, to two travelling actors."
+ },
+ {
+  "id": "n_poe_1",
+  "voice": "narrator",
+  "text": "His father walked out. His mother was dead before he was three years old."
+ },
+ {
+  "id": "n_poe_2",
+  "voice": "narrator",
+  "text": "A family in Richmond took him in. They gave him their name — Allan — but they never adopted him, and they never left him anything."
+ },
+ {
+  "id": "n_poe_3",
+  "voice": "narrator",
+  "text": "At eighteen he published a book of poems. He signed it only ‘by a Bostonian’, and almost nobody bought a copy."
+ },
+ {
+  "id": "n_poe_4",
+  "voice": "narrator",
+  "text": "He married his cousin Virginia when she was thirteen. Five years later she began to cough blood. It took another five years to kill her."
+ },
+ {
+  "id": "n_poe_5",
+  "voice": "narrator",
+  "text": "In eighteen forty-one he wrote a story about a clever man who solves a murder by pure reasoning — and in doing so, he invented the detective."
+ },
+ {
+  "id": "n_poe_6",
+  "voice": "narrator",
+  "text": "In January eighteen forty-five he published ‘The Raven’. He was paid about nine dollars for it. Within a month the whole country knew his name."
+ },
+ {
+  "id": "n_poe_7",
+  "voice": "narrator",
+  "text": "A year later he explained the trick. He claimed he had built the poem backwards, starting from the saddest sound in the English language."
+ },
+ {
+  "id": "n_poe_8",
+  "voice": "narrator",
+  "text": "In eighteen forty-nine he was found in a Baltimore street, confused, wearing clothes that were not his own. He died four days later, aged forty. Nobody has ever worked out why."
+ },
+ {
+  "id": "n_poe_9",
+  "voice": "narrator",
+  "text": "So when you hear a man in this poem grieving a woman he has lost — remember that Poe had already buried his mother, his foster mother and his wife. He was not imagining it."
+ },
+ {
+  "id": "w_poe_watch",
+  "voice": "wren",
+  "text": "Before we start — this is him. Sad man, terrible decade, wrote one of the best things ever. Look."
+ },
+ {
+  "id": "w_poe_focus",
+  "voice": "wren",
+  "text": "Read about his life. Watch for how much money this poem actually made him. It's going to annoy you."
+ },
+ {
+  "id": "w_poe_ok",
+  "voice": "wren",
+  "text": "Nine dollars. NINE. For the most famous poem in America. I think about this a lot."
+ },
+ {
+  "id": "w_poe_no",
+  "voice": "wren",
+  "text": "About nine dollars. He was famous in a month and still died poor. The system was rubbish."
+ },
+ {
+  "id": "w_poe_write",
+  "voice": "wren",
+  "text": "Opinion question. There's no right answer, I just want to know what you actually think."
+ },
+ {
+  "id": "n_s1_0",
+  "voice": "narrator",
+  "text": "Once upon a midnight dreary, while I pondered, weak and weary,"
+ },
+ {
+  "id": "n_s1_1",
+  "voice": "narrator",
+  "text": "Over many a quaint and curious volume of forgotten lore—"
+ },
+ {
+  "id": "n_s1_2",
+  "voice": "narrator",
+  "text": "While I nodded, nearly napping, suddenly there came a tapping,"
+ },
+ {
+  "id": "n_s1_3",
+  "voice": "narrator",
+  "text": "As of some one gently rapping, rapping at my chamber door."
+ },
+ {
+  "id": "n_s1_4",
+  "voice": "narrator",
+  "text": "\"'Tis some visitor,\" I muttered, \"tapping at my chamber door—"
+ },
+ {
+  "id": "n_s1_5",
+  "voice": "narrator",
+  "text": "Only this and nothing more.\""
+ },
+ {
+  "id": "w_s1_watch",
+  "voice": "wren",
+  "text": "Midnight. He can't sleep, so he's reading boring old books at his feelings. We've all done it. Watch."
+ },
+ {
+  "id": "w_s1_focus",
+  "voice": "wren",
+  "text": "Look at how tired he is. And listen for the very first sound — where it comes from matters later."
+ },
+ {
+  "id": "w_s1_ok",
+  "voice": "wren",
+  "text": "Right. Nobody's coming. That's why the knock is scary."
+ },
+ {
+  "id": "w_s1_no",
+  "voice": "wren",
+  "text": "No — he's not waiting for anyone. He's hiding in books. That's the whole point of the first verse."
+ },
+ {
+  "id": "w_s1_write",
+  "voice": "wren",
+  "text": "Mood is just the feeling the writing gives you. Say the feeling, then point at the word that made it."
+ },
+ {
+  "id": "wh_s1_5",
+  "voice": "wren",
+  "text": "'Nothing more.' Sure."
+ },
+ {
+  "id": "n_s2_0",
+  "voice": "narrator",
+  "text": "Ah, distinctly I remember it was in the bleak December;"
+ },
+ {
+  "id": "n_s2_1",
+  "voice": "narrator",
+  "text": "And each separate dying ember wrought its ghost upon the floor."
+ },
+ {
+  "id": "n_s2_2",
+  "voice": "narrator",
+  "text": "Eagerly I wished the morrow;—vainly I had sought to borrow"
+ },
+ {
+  "id": "n_s2_3",
+  "voice": "narrator",
+  "text": "From my books surcease of sorrow—sorrow for the lost Lenore—"
+ },
+ {
+  "id": "n_s2_4",
+  "voice": "narrator",
+  "text": "For the rare and radiant maiden whom the angels name Lenore—"
+ },
+ {
+  "id": "n_s2_5",
+  "voice": "narrator",
+  "text": "Nameless here for evermore."
+ },
+ {
+  "id": "w_s2_watch",
+  "voice": "wren",
+  "text": "Here it comes. He's been avoiding her name for two whole verses. Listen."
+ },
+ {
+  "id": "w_s2_focus",
+  "voice": "wren",
+  "text": "A name is about to land. Listen for whose it is — and what's happened to her."
+ },
+ {
+  "id": "w_s2_ok",
+  "voice": "wren",
+  "text": "Yeah. She's dead. He's been circling it since the first line."
+ },
+ {
+  "id": "w_s2_no",
+  "voice": "wren",
+  "text": "She's dead. 'The angels name Lenore' — the angels get to say it. He doesn't. That's the sad bit."
+ },
+ {
+  "id": "w_s2_write",
+  "voice": "wren",
+  "text": "Say what he actually sees first. Then say why 'ghost' is the right word for it."
+ },
+ {
+  "id": "wh_s2_5",
+  "voice": "wren",
+  "text": "Nameless. In his own house."
+ },
+ {
+  "id": "n_s3_0",
+  "voice": "narrator",
+  "text": "And the silken, sad, uncertain rustling of each purple curtain"
+ },
+ {
+  "id": "n_s3_1",
+  "voice": "narrator",
+  "text": "Thrilled me—filled me with fantastic terrors never felt before;"
+ },
+ {
+  "id": "n_s3_2",
+  "voice": "narrator",
+  "text": "So that now, to still the beating of my heart, I stood repeating"
+ },
+ {
+  "id": "n_s3_3",
+  "voice": "narrator",
+  "text": "\"'Tis some visitor entreating entrance at my chamber door—"
+ },
+ {
+  "id": "n_s3_4",
+  "voice": "narrator",
+  "text": "Some late visitor entreating entrance at my chamber door;—"
+ },
+ {
+  "id": "n_s3_5",
+  "voice": "narrator",
+  "text": "This it is and nothing more.\""
+ },
+ {
+  "id": "w_s3_watch",
+  "voice": "wren",
+  "text": "Nothing happens in this verse. A curtain moves. That's it. And it's terrifying."
+ },
+ {
+  "id": "w_s3_focus",
+  "voice": "wren",
+  "text": "He starts talking to himself here. Listen for what he's trying to do to his own body."
+ },
+ {
+  "id": "w_s3_ok",
+  "voice": "wren",
+  "text": "Yep — he's trying to slow his heart down. People really do that."
+ },
+ {
+  "id": "w_s3_no",
+  "voice": "wren",
+  "text": "'To still the beating of my heart.' He's talking himself calm. It isn't working."
+ },
+ {
+  "id": "w_s3_write",
+  "voice": "wren",
+  "text": "Two parts to this one. Two frightened words, then why a curtain is enough to scare him tonight."
+ },
+ {
+  "id": "n_s4_0",
+  "voice": "narrator",
+  "text": "Presently my soul grew stronger; hesitating then no longer,"
+ },
+ {
+  "id": "n_s4_1",
+  "voice": "narrator",
+  "text": "\"Sir,\" said I, \"or Madam, truly your forgiveness I implore;"
+ },
+ {
+  "id": "n_s4_2",
+  "voice": "narrator",
+  "text": "But the fact is I was napping, and so gently you came rapping…"
+ },
+ {
+  "id": "n_s4_3",
+  "voice": "narrator",
+  "text": "That I scarce was sure I heard you\"—here I opened wide the door;—"
+ },
+ {
+  "id": "n_s4_4",
+  "voice": "narrator",
+  "text": "Darkness there and nothing more."
+ },
+ {
+  "id": "n_s4_5",
+  "voice": "narrator",
+  "text": "Deep into that darkness peering, long I stood there wondering, fearing,"
+ },
+ {
+  "id": "n_s4_6",
+  "voice": "narrator",
+  "text": "Doubting, dreaming dreams no mortal ever dared to dream before;"
+ },
+ {
+  "id": "n_s4_7",
+  "voice": "narrator",
+  "text": "But the silence was unbroken, and the stillness gave no token,"
+ },
+ {
+  "id": "n_s4_8",
+  "voice": "narrator",
+  "text": "And the only word there spoken was the whispered word, \"Lenore?\""
+ },
+ {
+  "id": "n_s4_9",
+  "voice": "narrator",
+  "text": "This I whispered, and an echo murmured back the word, \"Lenore!\"—"
+ },
+ {
+  "id": "n_s4_10",
+  "voice": "narrator",
+  "text": "Merely this and nothing more."
+ },
+ {
+  "id": "w_s4_watch",
+  "voice": "wren",
+  "text": "He opens the door. …I hate this part. Keep watching."
+ },
+ {
+  "id": "w_s4_focus",
+  "voice": "wren",
+  "text": "He opens it, then whispers one word into the dark. Listen for what answers him."
+ },
+ {
+  "id": "w_s4_ok",
+  "voice": "wren",
+  "text": "His own echo. That's it. That's the loneliest line in the whole thing."
+ },
+ {
+  "id": "w_s4_no",
+  "voice": "wren",
+  "text": "An echo. His own voice, coming back. Nobody's there. Read it again and feel that."
+ },
+ {
+  "id": "w_s4_write",
+  "voice": "wren",
+  "text": "He was hoping for something specific. The word he whispers tells you what. Use it."
+ },
+ {
+  "id": "wh_s4_4",
+  "voice": "wren",
+  "text": "Nothing. There's nothing there."
+ },
+ {
+  "id": "wh_s4_9",
+  "voice": "wren",
+  "text": "His own voice. That's the worst line in it."
+ },
+ {
+  "id": "n_s5_0",
+  "voice": "narrator",
+  "text": "Back into the chamber turning, all my soul within me burning,"
+ },
+ {
+  "id": "n_s5_1",
+  "voice": "narrator",
+  "text": "Soon again I heard a tapping somewhat louder than before."
+ },
+ {
+  "id": "n_s5_2",
+  "voice": "narrator",
+  "text": "\"Surely,\" said I, \"surely that is something at my window lattice;"
+ },
+ {
+  "id": "n_s5_3",
+  "voice": "narrator",
+  "text": "Let me see, then, what thereat is, and this mystery explore—"
+ },
+ {
+  "id": "n_s5_4",
+  "voice": "narrator",
+  "text": "Let my heart be still a moment and this mystery explore;—"
+ },
+ {
+  "id": "n_s5_5",
+  "voice": "narrator",
+  "text": "'Tis the wind and nothing more!\""
+ },
+ {
+  "id": "w_s5_watch",
+  "voice": "wren",
+  "text": "Sound's back. Pay attention to it — it's moved."
+ },
+ {
+  "id": "w_s5_focus",
+  "voice": "wren",
+  "text": "Compare this sound to the first one. Two things about it have changed. Get both."
+ },
+ {
+  "id": "w_s5_ok",
+  "voice": "wren",
+  "text": "Louder AND closer. Poe's tightening it one turn at a time. It's so mean. I love it."
+ },
+ {
+  "id": "w_s5_no",
+  "voice": "wren",
+  "text": "Louder, and now the window instead of the door. It's coming closer."
+ },
+ {
+  "id": "w_s5_write",
+  "voice": "wren",
+  "text": "He's done this twice now. Look at the pattern, not just this one moment."
+ },
+ {
+  "id": "wh_s5_5",
+  "voice": "wren",
+  "text": "It is NOT the wind."
+ },
+ {
+  "id": "n_s6_0",
+  "voice": "narrator",
+  "text": "Open here I flung the shutter, when, with many a flirt and flutter,"
+ },
+ {
+  "id": "n_s6_1",
+  "voice": "narrator",
+  "text": "In there stepped a stately Raven of the saintly days of yore;"
+ },
+ {
+  "id": "n_s6_2",
+  "voice": "narrator",
+  "text": "Not the least obeisance made he; not a minute stopped or stayed he;"
+ },
+ {
+  "id": "n_s6_3",
+  "voice": "narrator",
+  "text": "But, with mien of lord or lady, perched above my chamber door—"
+ },
+ {
+  "id": "n_s6_4",
+  "voice": "narrator",
+  "text": "Perched upon a bust of Pallas just above my chamber door—"
+ },
+ {
+  "id": "n_s6_5",
+  "voice": "narrator",
+  "text": "Perched, and sat, and nothing more."
+ },
+ {
+  "id": "w_s6_watch",
+  "voice": "wren",
+  "text": "Okay. Here we go. This is the bit everyone knows. Watch where it sits."
+ },
+ {
+  "id": "w_s6_focus",
+  "voice": "wren",
+  "text": "The bird's coming in. Watch where it lands — Poe picked that spot on purpose, it's not random."
+ },
+ {
+  "id": "w_s6_ok",
+  "voice": "wren",
+  "text": "The goddess of wisdom! So now everything the bird says sounds true. That's not an accident."
+ },
+ {
+  "id": "w_s6_no",
+  "voice": "wren",
+  "text": "On the bust of Pallas — Athena, wisdom. Sitting on wisdom makes one stupid word sound like a verdict."
+ },
+ {
+  "id": "w_s6_write",
+  "voice": "wren",
+  "text": "Describe what it does, then find the exact words that show it isn't scared of him."
+ },
+ {
+  "id": "wh_s6_1",
+  "voice": "wren",
+  "text": "Here he is!"
+ },
+ {
+  "id": "n_s7_0",
+  "voice": "narrator",
+  "text": "Then this ebony bird beguiling my sad fancy into smiling,"
+ },
+ {
+  "id": "n_s7_1",
+  "voice": "narrator",
+  "text": "By the grave and stern decorum of the countenance it wore,"
+ },
+ {
+  "id": "n_s7_2",
+  "voice": "narrator",
+  "text": "\"Though thy crest be shorn and shaven, thou,\" I said, \"art sure no craven,"
+ },
+ {
+  "id": "n_s7_3",
+  "voice": "narrator",
+  "text": "Ghastly grim and ancient Raven wandering from the Nightly shore—"
+ },
+ {
+  "id": "n_s7_4",
+  "voice": "narrator",
+  "text": "Tell me what thy lordly name is on the Night's Plutonian shore!\""
+ },
+ {
+  "id": "n_s7_5",
+  "voice": "narrator",
+  "text": "Quoth the Raven \"Nevermore.\""
+ },
+ {
+  "id": "n_s7_6",
+  "voice": "narrator",
+  "text": "Much I marvelled this ungainly fowl to hear discourse so plainly,"
+ },
+ {
+  "id": "n_s7_7",
+  "voice": "narrator",
+  "text": "Though its answer little meaning—little relevancy bore;"
+ },
+ {
+  "id": "n_s7_8",
+  "voice": "narrator",
+  "text": "For we cannot help agreeing that no living human being"
+ },
+ {
+  "id": "n_s7_9",
+  "voice": "narrator",
+  "text": "Ever yet was blessed with seeing bird above his chamber door…"
+ },
+ {
+  "id": "n_s7_10",
+  "voice": "narrator",
+  "text": "With such name as \"Nevermore.\""
+ },
+ {
+  "id": "w_s7_watch",
+  "voice": "wren",
+  "text": "This is my favourite. The bird talks. Just — watch his face."
+ },
+ {
+  "id": "w_s7_focus",
+  "voice": "wren",
+  "text": "Something surprising happens to his face here. Watch him, not the bird."
+ },
+ {
+  "id": "w_s7_ok",
+  "voice": "wren",
+  "text": "He SMILES. Hold on to that, because it doesn't last."
+ },
+ {
+  "id": "w_s7_no",
+  "voice": "wren",
+  "text": "He smiles. Actually smiles. It's funny to him right now — which is why the ending hurts so much."
+ },
+ {
+  "id": "w_s7_write",
+  "voice": "wren",
+  "text": "Explain his joke, then compare how he is now to how he is at the end."
+ },
+ {
+  "id": "wh_s7_5",
+  "voice": "wren",
+  "text": "There it is. The word."
+ },
+ {
+  "id": "n_s8_0",
+  "voice": "narrator",
+  "text": "But the Raven, sitting lonely on the placid bust, spoke only"
+ },
+ {
+  "id": "n_s8_1",
+  "voice": "narrator",
+  "text": "That one word, as if his soul in that one word he did outpour."
+ },
+ {
+  "id": "n_s8_2",
+  "voice": "narrator",
+  "text": "Nothing farther then he uttered—not a feather then he fluttered—"
+ },
+ {
+  "id": "n_s8_3",
+  "voice": "narrator",
+  "text": "Till I scarcely more than muttered \"Other friends have flown before—"
+ },
+ {
+  "id": "n_s8_4",
+  "voice": "narrator",
+  "text": "On the morrow he will leave me, as my Hopes have flown before.\""
+ },
+ {
+  "id": "n_s8_5",
+  "voice": "narrator",
+  "text": "Then the bird said \"Nevermore.\""
+ },
+ {
+  "id": "n_s8_6",
+  "voice": "narrator",
+  "text": "Startled at the stillness broken by reply so aptly spoken,"
+ },
+ {
+  "id": "n_s8_7",
+  "voice": "narrator",
+  "text": "\"Doubtless,\" said I, \"what it utters is its only stock and store,"
+ },
+ {
+  "id": "n_s8_8",
+  "voice": "narrator",
+  "text": "Caught from some unhappy master whom unmerciful Disaster"
+ },
+ {
+  "id": "n_s8_9",
+  "voice": "narrator",
+  "text": "Followed fast and followed faster till his songs one burden bore—"
+ },
+ {
+  "id": "n_s8_10",
+  "voice": "narrator",
+  "text": "Of 'Never—nevermore.'\""
+ },
+ {
+  "id": "w_s8_watch",
+  "voice": "wren",
+  "text": "Now nothing happens for ages. The bird just sits there. That's on purpose."
+ },
+ {
+  "id": "w_s8_focus",
+  "voice": "wren",
+  "text": "He works out a sensible explanation here. Listen for it — he throws it away later."
+ },
+ {
+  "id": "w_s8_ok",
+  "voice": "wren",
+  "text": "A sad previous owner taught it. Completely reasonable. He drops it in about four verses."
+ },
+ {
+  "id": "w_s8_no",
+  "voice": "wren",
+  "text": "He decides someone unlucky taught it the word. It's the last sensible thing he thinks."
+ },
+ {
+  "id": "w_s8_write",
+  "voice": "wren",
+  "text": "What his life has been like, and why this answer lands so hard. Both parts."
+ },
+ {
+  "id": "n_s9_0",
+  "voice": "narrator",
+  "text": "But the Raven still beguiling all my sad soul into smiling,"
+ },
+ {
+  "id": "n_s9_1",
+  "voice": "narrator",
+  "text": "Straight I wheeled a cushioned seat in front of bird and bust and door;"
+ },
+ {
+  "id": "n_s9_2",
+  "voice": "narrator",
+  "text": "Then, upon the velvet sinking, I betook myself to linking"
+ },
+ {
+  "id": "n_s9_3",
+  "voice": "narrator",
+  "text": "Fancy unto fancy, thinking what this ominous bird of yore—"
+ },
+ {
+  "id": "n_s9_4",
+  "voice": "narrator",
+  "text": "What this grim, ungainly, ghastly, gaunt, and ominous bird of yore"
+ },
+ {
+  "id": "n_s9_5",
+  "voice": "narrator",
+  "text": "Meant in croaking \"Nevermore.\""
+ },
+ {
+  "id": "n_s9_6",
+  "voice": "narrator",
+  "text": "This I sat engaged in guessing, but no syllable expressing"
+ },
+ {
+  "id": "n_s9_7",
+  "voice": "narrator",
+  "text": "To the fowl whose fiery eyes now burned into my bosom's core;"
+ },
+ {
+  "id": "n_s9_8",
+  "voice": "narrator",
+  "text": "This and more I sat divining, with my head at ease reclining"
+ },
+ {
+  "id": "n_s9_9",
+  "voice": "narrator",
+  "text": "On the cushion's velvet lining that the lamp-light gloated o'er,"
+ },
+ {
+  "id": "n_s9_10",
+  "voice": "narrator",
+  "text": "But whose velvet violet lining with the lamp-light gloating o'er,"
+ },
+ {
+  "id": "n_s9_11",
+  "voice": "narrator",
+  "text": "She shall press, ah, nevermore!"
+ },
+ {
+  "id": "w_s9_watch",
+  "voice": "wren",
+  "text": "He pulls a chair up to the bird. Like it's a conversation. Watch what breaks him."
+ },
+ {
+  "id": "w_s9_focus",
+  "voice": "wren",
+  "text": "He puts his head on a cushion. A cushion! Watch what that does to him."
+ },
+ {
+  "id": "w_s9_ok",
+  "voice": "wren",
+  "text": "A CUSHION. That's what gets him. Grief is stupid like that and Poe knew it."
+ },
+ {
+  "id": "w_s9_no",
+  "voice": "wren",
+  "text": "The cushion. She'll never rest her head on it again. An ordinary object, and it wrecks him."
+ },
+ {
+  "id": "w_s9_write",
+  "voice": "wren",
+  "text": "Name what triggers it, then explain the change. One detail is enough."
+ },
+ {
+  "id": "wh_s9_11",
+  "voice": "wren",
+  "text": "That one. Every time."
+ },
+ {
+  "id": "n_s10_0",
+  "voice": "narrator",
+  "text": "Then, methought, the air grew denser, perfumed from an unseen censer"
+ },
+ {
+  "id": "n_s10_1",
+  "voice": "narrator",
+  "text": "Swung by Seraphim whose foot-falls tinkled on the tufted floor."
+ },
+ {
+  "id": "n_s10_2",
+  "voice": "narrator",
+  "text": "\"Wretch,\" I cried, \"thy God hath lent thee—by these angels he hath sent thee"
+ },
+ {
+  "id": "n_s10_3",
+  "voice": "narrator",
+  "text": "Respite—respite and nepenthe from thy memories of Lenore;"
+ },
+ {
+  "id": "n_s10_4",
+  "voice": "narrator",
+  "text": "Quaff, oh quaff this kind nepenthe and forget this lost Lenore!\""
+ },
+ {
+  "id": "n_s10_5",
+  "voice": "narrator",
+  "text": "Quoth the Raven \"Nevermore.\""
+ },
+ {
+  "id": "n_s10_6",
+  "voice": "narrator",
+  "text": "\"Prophet!\" said I, \"thing of evil!—prophet still, if bird or devil!…"
+ },
+ {
+  "id": "n_s10_7",
+  "voice": "narrator",
+  "text": "Is there—is there balm in Gilead?—tell me—tell me, I implore!\""
+ },
+ {
+  "id": "n_s10_8",
+  "voice": "narrator",
+  "text": "Quoth the Raven \"Nevermore.\""
+ },
+ {
+  "id": "w_s10_watch",
+  "voice": "wren",
+  "text": "He's arguing with a bird now. Let's just sit with that for a second."
+ },
+ {
+  "id": "w_s10_focus",
+  "voice": "wren",
+  "text": "He changes his mind about what the bird IS. Listen for the new word he calls it."
+ },
+ {
+  "id": "w_s10_ok",
+  "voice": "wren",
+  "text": "'Prophet.' Once he believes it, every answer is a wound he asked for."
+ },
+ {
+  "id": "w_s10_no",
+  "voice": "wren",
+  "text": "He calls it 'Prophet' — something that tells the truth. That's the moment he starts believing it."
+ },
+ {
+  "id": "w_s10_write",
+  "voice": "wren",
+  "text": "No right answer here. Take a side, give me a reason. That's all I want."
+ },
+ {
+  "id": "n_s11_0",
+  "voice": "narrator",
+  "text": "\"Prophet!\" said I, \"thing of evil!—prophet still, if bird or devil!"
+ },
+ {
+  "id": "n_s11_1",
+  "voice": "narrator",
+  "text": "By that Heaven that bends above us—by that God we both adore—"
+ },
+ {
+  "id": "n_s11_2",
+  "voice": "narrator",
+  "text": "Tell this soul with sorrow laden if, within the distant Aidenn,"
+ },
+ {
+  "id": "n_s11_3",
+  "voice": "narrator",
+  "text": "It shall clasp a sainted maiden whom the angels name Lenore—"
+ },
+ {
+  "id": "n_s11_4",
+  "voice": "narrator",
+  "text": "Clasp a rare and radiant maiden whom the angels name Lenore.\""
+ },
+ {
+  "id": "n_s11_5",
+  "voice": "narrator",
+  "text": "Quoth the Raven \"Nevermore.\""
+ },
+ {
+  "id": "n_s11_6",
+  "voice": "narrator",
+  "text": "\"Be that word our sign of parting, bird or fiend!\" I shrieked, upstarting—"
+ },
+ {
+  "id": "n_s11_7",
+  "voice": "narrator",
+  "text": "\"Get thee back into the tempest and the Night's Plutonian shore!"
+ },
+ {
+  "id": "n_s11_8",
+  "voice": "narrator",
+  "text": "Leave no black plume as a token of that lie thy soul hath spoken!"
+ },
+ {
+  "id": "n_s11_9",
+  "voice": "narrator",
+  "text": "Leave my loneliness unbroken!—quit the bust above my door!"
+ },
+ {
+  "id": "n_s11_10",
+  "voice": "narrator",
+  "text": "Take thy beak from out my heart, and take thy form from off my door!\""
+ },
+ {
+  "id": "n_s11_11",
+  "voice": "narrator",
+  "text": "Quoth the Raven \"Nevermore.\""
+ },
+ {
+  "id": "w_s11_watch",
+  "voice": "wren",
+  "text": "Okay. Now he asks the only thing he actually cares about. Brace yourself."
+ },
+ {
+  "id": "w_s11_focus",
+  "voice": "wren",
+  "text": "Everything's been building to one question. It's about heaven. Listen for it."
+ },
+ {
+  "id": "w_s11_ok",
+  "voice": "wren",
+  "text": "Will I see her again — ever. And the bird says no. That's the last hope gone."
+ },
+ {
+  "id": "w_s11_no",
+  "voice": "wren",
+  "text": "He asks if he'll hold her again in heaven. That's the question. And the answer is no."
+ },
+ {
+  "id": "w_s11_write",
+  "voice": "wren",
+  "text": "It's a metaphor. Tell me what it means, not what literally happens."
+ },
+ {
+  "id": "wh_s11_5",
+  "voice": "wren",
+  "text": "Don't ask it. Don't."
+ },
+ {
+  "id": "n_s12_0",
+  "voice": "narrator",
+  "text": "And the Raven, never flitting, still is sitting, still is sitting"
+ },
+ {
+  "id": "n_s12_1",
+  "voice": "narrator",
+  "text": "On the pallid bust of Pallas just above my chamber door;"
+ },
+ {
+  "id": "n_s12_2",
+  "voice": "narrator",
+  "text": "And his eyes have all the seeming of a demon's that is dreaming,"
+ },
+ {
+  "id": "n_s12_3",
+  "voice": "narrator",
+  "text": "And the lamp-light o'er him streaming throws his shadow on the floor;"
+ },
+ {
+  "id": "n_s12_4",
+  "voice": "narrator",
+  "text": "And my soul from out that shadow that lies floating on the floor"
+ },
+ {
+  "id": "n_s12_5",
+  "voice": "narrator",
+  "text": "Shall be lifted—nevermore!"
+ },
+ {
+  "id": "w_s12_watch",
+  "voice": "wren",
+  "text": "Last one. And Poe just… leaves him there. No morning, no rescue. I'm not over it."
+ },
+ {
+  "id": "w_s12_focus",
+  "voice": "wren",
+  "text": "Watch the tense in this verse. Something changes from every verse before it."
+ },
+ {
+  "id": "w_s12_ok",
+  "voice": "wren",
+  "text": "Present tense. 'Still is sitting.' It's happening NOW. It never stops. That's the whole ending."
+ },
+ {
+  "id": "w_s12_no",
+  "voice": "wren",
+  "text": "It goes to present tense — 'still is sitting'. Everything before was past. Now it never ends."
+ },
+ {
+  "id": "w_s12_write",
+  "voice": "wren",
+  "text": "Opinion, and you can say either. But back it up with something from the poem."
+ },
+ {
+  "id": "wh_s12_5",
+  "voice": "wren",
+  "text": "And that's where he leaves him."
+ },
+ {
+  "id": "n_impact_0",
+  "voice": "narrator",
+  "text": "‘The Raven’ appeared in a New York newspaper in January eighteen forty-five, and it moved faster than anything Poe had written before."
+ },
+ {
+  "id": "n_impact_1",
+  "voice": "narrator",
+  "text": "People recited it in the street. Joke versions were printed within weeks. Poe said children followed him down the road calling out ‘Nevermore’."
+ },
+ {
+  "id": "n_impact_2",
+  "voice": "narrator",
+  "text": "It spread because it is easy to hold on to. A hard beat, heavy rhyme, and one word repeated until you cannot put it down."
+ },
+ {
+  "id": "n_impact_3",
+  "voice": "narrator",
+  "text": "Every detective in fiction owes him something. Conan Doyle said so himself, and the mystery writers of America still hand out prizes named after Poe."
+ },
+ {
+  "id": "n_impact_4",
+  "voice": "narrator",
+  "text": "Baltimore’s football team are the Ravens, chosen by a public vote, because Poe died in that city and is buried there. It is very likely the only major sports team on earth named after a poem."
+ },
+ {
+  "id": "n_impact_5",
+  "voice": "narrator",
+  "text": "For decades a stranger in black left roses and brandy on his grave, every year, on his birthday."
+ },
+ {
+  "id": "n_impact_6",
+  "voice": "narrator",
+  "text": "Not everyone is impressed. The poet Emerson called him ‘the jingle man’ — all sound and no thought. That argument is still worth having."
+ },
+ {
+  "id": "n_impact_7",
+  "voice": "narrator",
+  "text": "But the bird has outlived every one of its critics. Nearly two hundred years, and it still has not left."
+ },
+ {
+  "id": "w_impact_watch",
+  "voice": "wren",
+  "text": "And then the bird went everywhere. Genuinely everywhere. Look at this."
+ },
+ {
+  "id": "w_impact_focus",
+  "voice": "wren",
+  "text": "Find the strangest place this poem ended up. There's a sports team involved."
+ },
+ {
+  "id": "w_impact_ok",
+  "voice": "wren",
+  "text": "A football team. Named after a poem. By public vote. I think that's beautiful, actually."
+ },
+ {
+  "id": "w_impact_no",
+  "voice": "wren",
+  "text": "The Baltimore Ravens. Fans voted for it because Poe's buried there. A poem became a sports team."
+ },
+ {
+  "id": "w_impact_write",
+  "voice": "wren",
+  "text": "Last one. You're allowed to disagree with a famous poet — just argue it properly."
+ }
+]

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:#14120f;color:#e9dfc9;min-height:100vh;
+       font-family:-apple-system,"Segoe UI",Roboto,system-ui,sans-serif;padding:22px 16px 40px}
+  .klass{display:inline-block;border:1px solid #d9a04a;color:#d9a04a;border-radius:20px;
+         padding:4px 14px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+  h1{font-size:22px;margin:4px 0 2px}
+  .sub{color:#8e8574;font-size:14px;margin:0 0 22px}
+  .num{width:100%;padding:18px;font-size:34px;letter-spacing:.22em;text-align:center;
+       border-radius:12px;border:1px solid #3a332d;background:#1f1b17;color:#e9dfc9;
+       font-variant-numeric:tabular-nums}
+  .num:focus{outline:none;border-color:#d9a04a}
+  .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+  .pad button{padding:20px 0;font-size:26px;border-radius:12px;border:1px solid #3a332d;
+              background:#1f1b17;color:#e9dfc9;font-variant-numeric:tabular-nums}
+  .pad button:active{background:#2a231c;border-color:#d9a04a}
+  .pad button.wide{grid-column:span 1;font-size:16px;color:#8e8574}
+  .go{width:100%;margin-top:16px;padding:17px;font-size:18px;border-radius:12px;
+      border:1px solid #d9a04a;background:linear-gradient(180deg,#5a3f1c,#3a2810);color:#e9dfc9}
+  .go:disabled{opacity:.4}
+  .msg{padding:14px 16px;border-radius:10px;font-size:15px;line-height:1.5;margin-top:16px;display:none}
+  .msg.show{display:block}
+  .msg.err{background:rgba(169,74,68,.18);border-left:3px solid #a94a44;color:#e8c3c0}
+  .msg.wait{background:rgba(80,104,122,.16);border-left:3px solid #54687a;color:#bfd2e0}
+  .confirm{border:1px solid #d9a04a;border-radius:14px;padding:20px;margin-top:18px;
+           background:linear-gradient(180deg,rgba(217,160,74,.14),rgba(217,160,74,.03))}
+  .confirm b{display:block;font-size:28px;line-height:1.15}
+  .confirm small{display:block;color:#b9ad94;font-size:15px;margin-top:4px}
+  .confirm .row{display:flex;gap:10px;margin-top:18px}
+  .confirm .row button{flex:1;padding:15px;border-radius:10px;font-size:16px;border:1px solid #3a332d;
+                       background:#1f1b17;color:#e9dfc9}
+  .confirm .row button.yes{border-color:#d9a04a;background:linear-gradient(180deg,#5a3f1c,#3a2810)}
+  .done{text-align:center;padding:56px 10px}
+  .done .tick{width:86px;height:86px;border-radius:50%;background:rgba(95,143,92,.2);
+       border:2px solid #5f8f5c;margin:0 auto 20px;display:grid;place-items:center;font-size:42px;color:#8fc98b}
+  .done h2{margin:0 0 6px;font-size:26px}
+  .done p{color:#8e8574;margin:0}
+</style>
+</head>
+<body>
+  <div id="app">
+    <div class="klass" id="klassLbl"></div>
+    <h1>Check in</h1>
+    <p class="sub">Type your student number.</p>
+    <input class="num" id="no" inputmode="numeric" autocomplete="off" placeholder="—" readonly>
+    <div class="pad" id="pad"></div>
+    <button class="go" id="go" disabled>Check in</button>
+    <div class="msg" id="msg"></div>
+    <div id="confirmBox"></div>
+  </div>
+
+<script>
+  var KLASS  = <?= JSON.stringify(klass) ?>;
+  var TOKEN  = <?= JSON.stringify(token) ?>;
+  var PERIOD = <?= JSON.stringify(period) ?>;
+  var hit = null;
+
+  document.getElementById('klassLbl').textContent = KLASS || 'No class in this link';
+
+  var keys = ['1','2','3','4','5','6','7','8','9','clear','0','back'];
+  document.getElementById('pad').innerHTML = keys.map(function(k){
+    if(k==='clear') return '<button class="wide" data-k="clear">clear</button>';
+    if(k==='back')  return '<button class="wide" data-k="back">⌫</button>';
+    return '<button data-k="'+k+'">'+k+'</button>';
+  }).join('');
+
+  var input = document.getElementById('no');
+  function setVal(v){
+    input.value = v;
+    document.getElementById('go').disabled = v.length < 2;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#pad button'), function(b){
+    b.onclick = function(){
+      var k = b.getAttribute('data-k');
+      if(k === 'clear') return setVal('');
+      if(k === 'back')  return setVal(input.value.slice(0,-1));
+      if(input.value.length < 10) setVal(input.value + k);
+    };
+  });
+
+  function esc(t){ return String(t==null?'':t).replace(/[&<>"]/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function say(kind, text){
+    var m = document.getElementById('msg');
+    m.className = 'msg show ' + kind; m.textContent = text;
+  }
+
+  document.getElementById('go').onclick = function(){
+    say('wait','Looking you up…');
+    document.getElementById('go').disabled = true;
+    google.script.run
+      .withSuccessHandler(function(r){
+        document.getElementById('go').disabled = false;
+        if(!r || !r.found){
+          say('err','No student '+input.value+' in '+KLASS+'. Check the number.');
+          return;
+        }
+        hit = r;
+        document.getElementById('msg').className = 'msg';
+        document.getElementById('confirmBox').innerHTML =
+          '<div class="confirm"><b>'+esc(r.nickname)+'</b>'+
+          '<small>'+esc(r.realName)+'</small>'+
+          '<div class="row"><button class="yes" id="yes">Yes, that\'s me</button>'+
+          '<button id="no2">Not me</button></div></div>';
+        document.getElementById('yes').onclick = doCheckIn;
+        document.getElementById('no2').onclick = function(){
+          hit = null;
+          document.getElementById('confirmBox').innerHTML = '';
+          setVal('');
+          say('err','Try the number again.');
+        };
+      })
+      .withFailureHandler(function(){
+        document.getElementById('go').disabled = false;
+        say('err','Could not reach the server. Try again in a moment.');
+      })
+      .lookupForCheckin(KLASS, input.value);
+  };
+
+  function doCheckIn(){
+    if(!hit) return;
+    say('wait','Checking you in…');
+    google.script.run
+      .withSuccessHandler(function(res){
+        if(res.status === 'ok'){
+          document.getElementById('app').innerHTML =
+            '<div class="done"><div class="tick">✓</div><h2>'+esc(hit.nickname)+", you're in.</h2>"+
+            '<p>'+esc(res.message||'')+'</p></div>';
+        } else {
+          say('err', res.message || 'Something went wrong. Tell your teacher.');
+        }
+      })
+      .withFailureHandler(function(){ say('err','Could not reach the server. Try again.'); })
+      .submitCheckin({ className:KLASS, token:TOKEN, period:PERIOD,
+                       studentId:hit.id, studentNo:hit.studentNo,
+                       nickname:hit.nickname, realName:hit.realName, method:'QR' });
+  }
+</script>
+</body>
+</html>

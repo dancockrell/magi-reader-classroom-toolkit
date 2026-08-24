@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marking console</title>
+<style>
+:root{--ink:#14120f;--card:#1e1a16;--line:#3a332d;--amber:#d9a04a;--amber2:#f0c073;
+  --parch:#e9dfc9;--dim:#8e8574;--good:#5f8f5c;--mid:#c39a3e;--bad:#a94a44;
+  --sans:"Segoe UI",Inter,system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--parch);font-family:var(--sans);font-size:15px}
+.wrap{max-width:1400px;margin:0 auto;padding:22px 20px 70px}
+h1{font-size:22px;margin:0 0 3px;letter-spacing:.01em}
+.sub{color:var(--dim);margin:0 0 22px;font-size:14px;line-height:1.6;max-width:70ch}
+code{background:#241f19;padding:1px 6px;border-radius:3px;font-size:13px;color:var(--amber)}
+button{font-family:inherit;cursor:pointer;border-radius:6px;border:1px solid var(--line);
+  background:#241f19;color:var(--parch);padding:9px 16px;font-size:14px;transition:.15s}
+button:hover{border-color:var(--amber);color:var(--amber)}
+button.primary{background:linear-gradient(180deg,#5a3f1c,#3a2810);border-color:var(--amber)}
+button.sm{padding:5px 11px;font-size:12.5px}
+#drop{border:2px dashed #4a4038;border-radius:14px;padding:44px 26px;text-align:center;
+  background:rgba(255,255,255,.015);transition:.2s;margin-bottom:22px}
+#drop.over{border-color:var(--amber);background:rgba(217,160,74,.09)}
+#drop h2{margin:0 0 6px;font-size:19px;font-weight:600}
+#drop p{margin:0 0 16px;color:var(--dim);font-size:14px;line-height:1.6}
+#drop input{display:none}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.bar .grow{flex:1}
+.bar select,.bar input[type=search]{background:#1a1613;border:1px solid var(--line);border-radius:6px;
+  color:var(--parch);padding:8px 11px;font-size:14px}
+.count{color:var(--dim);font-size:13.5px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);color:var(--amber);
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;white-space:nowrap;
+  cursor:pointer;user-select:none}
+th:hover{color:var(--amber2)}
+td{padding:10px;border-bottom:1px solid #241f1a;vertical-align:top}
+tr.row:hover td{background:rgba(255,255,255,.025)}
+tr.row{cursor:pointer}
+.no{font-variant-numeric:tabular-nums;color:var(--amber2)}
+.pill{display:inline-block;border-radius:20px;padding:2px 9px;font-size:11.5px;white-space:nowrap}
+.pill.high{background:rgba(95,143,92,.22);color:#bcd9ba}
+.pill.mid{background:rgba(195,154,62,.2);color:#e2cd97}
+.pill.low{background:rgba(169,74,68,.22);color:#e8bab6}
+.flag{display:inline-block;font-size:11px;border:1px solid var(--bad);color:#e8bab6;
+  border-radius:4px;padding:1px 6px;margin-left:5px}
+.flag.warn{border-color:var(--mid);color:#e2cd97}
+.mark{width:64px;background:#1a1613;border:1px solid var(--line);border-radius:5px;
+  color:var(--parch);padding:5px 7px;font-size:14px;text-align:center}
+.mark:focus{outline:none;border-color:var(--amber)}
+.empty{padding:50px 10px;text-align:center;color:var(--dim)}
+#detail{position:fixed;inset:0;background:rgba(8,7,6,.86);z-index:100;display:none;
+  padding:26px;overflow:auto;backdrop-filter:blur(3px)}
+#detail.on{display:block}
+.sheet{max-width:920px;margin:0 auto;background:var(--card);border:1px solid var(--line);
+  border-radius:14px;padding:26px 28px 34px;position:relative}
+.sheet .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;
+  flex-wrap:wrap;margin-bottom:6px}
+.sheet h2{margin:0;font-size:24px}
+.sheet .who{color:var(--dim);font-size:14px;margin-top:3px}
+.sheet .meta{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 22px}
+.sheet .meta span{border:1px solid var(--line);border-radius:20px;padding:4px 11px;font-size:12.5px;color:var(--dim)}
+.qa{border:1px solid #2c2622;border-left:3px solid var(--line);border-radius:6px;
+  padding:14px 16px;margin-bottom:12px}
+.qa.high{border-left-color:var(--good)} .qa.mid{border-left-color:var(--mid)} .qa.low{border-left-color:var(--bad)}
+.qa .q{font-size:14.5px;color:var(--amber2);margin-bottom:8px;line-height:1.5}
+.qa .a{font-size:15.5px;line-height:1.7;white-space:pre-wrap;color:var(--parch)}
+.qa .a mark{background:rgba(95,143,92,.3);color:#d3ead1;border-radius:2px;padding:0 3px}
+.qa .foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:11px;
+  font-size:12.5px;color:var(--dim)}
+.qa .miss{color:#d9a99f}
+.close{position:fixed;top:34px;right:38px;z-index:101}
+@media (max-width:760px){ table{font-size:13px} th,td{padding:7px 6px} .hide-s{display:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Marking console</h1>
+  <p class="sub">For the answer files students download. Nothing is uploaded &mdash; this page reads
+     them on your own machine and forgets them when you close it.</p>
+
+  <div id="drop">
+    <h2>Drop the answer files here</h2>
+    <p>The <code>.json</code> files students send you. Drop a whole folder's worth at once.<br>
+       This is the version that needs no account &mdash; the Google Sheet does the same job automatically.</p>
+    <button class="primary" id="pick">Choose files</button>
+    <input type="file" id="files" multiple accept=".json,application/json">
+  </div>
+
+  <div id="app" style="display:none">
+    <div class="bar">
+      <select id="fClass"><option value="">All classes</option></select>
+      <select id="fAssign"><option value="">All assignments</option></select>
+      <select id="fBand">
+        <option value="">Any quality</option>
+        <option value="low">Needs a proper read</option>
+        <option value="mid">Partial</option>
+        <option value="high">Strong</option>
+      </select>
+      <input type="search" id="fText" placeholder="Find a name or number...">
+      <span class="grow"></span>
+      <span class="count" id="count"></span>
+      <button class="sm" id="btnCsv">Export CSV</button>
+      <button class="sm" id="btnClear">Clear</button>
+    </div>
+    <table id="tbl"><thead></thead><tbody></tbody></table>
+    <div class="empty" id="none" style="display:none">Nothing matches those filters.</div>
+  </div>
+</div>
+
+<div id="detail"><button class="close" id="btnClose">Close</button><div class="sheet" id="sheet"></div></div>
+
+<script>
+"use strict";
+var SUBS = [];
+var MARKS = {};
+var sortKey = "name", sortDir = 1;
+var OPEN = "\u0001", CLOSE = "\u0002";
+
+function esc(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;")
+  .replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+
+/* the same highlighting the student saw, so what you read matches what they were shown */
+function markUp(text, terms){
+  if(!text || !terms || !terms.length) return esc(text||"");
+  var seen={}, uniq=[];
+  terms.forEach(function(t){ var k=String(t).toLowerCase();
+    if(k && !seen[k]){ seen[k]=1; uniq.push(String(t)); } });
+  uniq.sort(function(a,b){ return b.length-a.length; });
+  var alt=uniq.map(function(t){ return t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"); }).join("|");
+  var re=new RegExp("\\b("+alt+")(s|es|ed|ing|d|ly)?\\b","ig");
+  return esc(text).replace(re,function(m){ return OPEN+m+CLOSE; })
+    .split(OPEN).join("<mark>").split(CLOSE).join("</mark>");
+}
+
+/* ---------- reading the files ---------- */
+function ingest(text, filename){
+  var p;
+  try{ p = JSON.parse(text); }catch(e){ return {ok:false, why:'not a readable file'}; }
+  if(!p || !p.items) return {ok:false, why:'not a submission from the reader'};
+  var isQuiz = p.type === 'quiz';
+  var band = isQuiz ? (p.percent>=80?'high':p.percent>=50?'mid':'low')
+                    : bandOf(p.items);
+  SUBS.push({
+    file: filename,
+    attemptId: p.attemptId || (p.nickname+'-'+p.pass+'-'+(p.submittedAt||'')),
+    no: p.studentNo || '',
+    nick: p.nickname || '(no name)',
+    real: p.realName || '',
+    cls: p.className || '—',
+    assignment: p.assignment || ('Reading '+p.pass),
+    type: p.type,
+    score: isQuiz ? p.score : null,
+    total: p.totalItems || (p.items||[]).length,
+    percent: isQuiz ? p.percent : avgCoverage(p.items),
+    band: band,
+    minutes: p.minutesSpent || 0,
+    reading: Math.round((p.secondsOnTask||0)/60),
+    rushed: p.rushedSegments || [],
+    verified: p.verified !== false,
+    looked: p.lookedUp || [],
+    vocab: p.vocabCheck || null,
+    when: p.submittedAt || '',
+    items: p.items || []
+  });
+  return {ok:true};
+}
+function avgCoverage(items){
+  var w = items.filter(function(i){ return typeof i.coverage === 'number'; });
+  if(!w.length) return 0;
+  return Math.round(w.reduce(function(a,i){return a+i.coverage},0)/w.length);
+}
+function bandOf(items){
+  var c = avgCoverage(items);
+  return c>=67?'high':c>=34?'mid':'low';
+}
+
+/* ---------- the table ---------- */
+var COLS = [
+  {k:'no',        t:'No.',        s:function(r){return r.no}},
+  {k:'nick',      t:'Name',       s:function(r){return r.nick}},
+  {k:'cls',       t:'Class',      s:function(r){return r.cls}},
+  {k:'assignment',t:'Assignment', s:function(r){return r.assignment}, cls:'hide-s'},
+  {k:'percent',   t:'Result',     s:function(r){return r.percent}},
+  {k:'reading',   t:'Minutes',    s:function(r){return r.reading}, cls:'hide-s'},
+  {k:'flags',     t:'Worth a look', s:function(r){return (r.rushed.length?1:0)+(r.verified?0:2)}},
+  {k:'mark',      t:'Your mark',  s:function(r){return MARKS[r.attemptId]||''}}
+];
+
+function filtered(){
+  var c=document.getElementById('fClass').value,
+      a=document.getElementById('fAssign').value,
+      b=document.getElementById('fBand').value,
+      q=(document.getElementById('fText').value||'').toLowerCase().trim();
+  return SUBS.filter(function(r){
+    if(c && r.cls!==c) return false;
+    if(a && r.assignment!==a) return false;
+    if(b && r.band!==b) return false;
+    if(q && (r.nick+' '+r.real+' '+r.no).toLowerCase().indexOf(q)<0) return false;
+    return true;
+  }).sort(function(x,y){
+    var col=COLS.filter(function(cc){return cc.k===sortKey})[0]||COLS[1];
+    var vx=col.s(x), vy=col.s(y);
+    if(typeof vx==='number' && typeof vy==='number') return (vx-vy)*sortDir;
+    return String(vx).localeCompare(String(vy))*sortDir;
+  });
+}
+
+function draw(){
+  var rows=filtered();
+  document.getElementById('count').textContent =
+    rows.length+' of '+SUBS.length+' shown';
+  var thead=document.querySelector('#tbl thead');
+  thead.innerHTML='<tr>'+COLS.map(function(c){
+    return '<th data-k="'+c.k+'" class="'+(c.cls||'')+'">'+c.t+
+      (sortKey===c.k?(sortDir>0?' ▲':' ▼'):'')+'</th>'; }).join('')+'</tr>';
+  Array.prototype.forEach.call(thead.querySelectorAll('th'),function(th){
+    th.onclick=function(){
+      var k=th.getAttribute('data-k');
+      if(sortKey===k) sortDir=-sortDir; else { sortKey=k; sortDir=1; }
+      draw();
+    };
+  });
+
+  var tb=document.querySelector('#tbl tbody');
+  tb.innerHTML=rows.map(function(r,i){
+    var flags='';
+    if(!r.verified) flags+='<span class="flag">not matched to a number</span>';
+    if(r.rushed.length) flags+='<span class="flag warn">raced '+r.rushed.length+'</span>';
+    if(r.reading>0 && r.reading<3) flags+='<span class="flag warn">'+r.reading+' min</span>';
+    var res = r.type==='quiz' ? (r.score+' / '+r.total+' · '+r.percent+'%')
+                              : (r.percent+'% of the ideas');
+    return '<tr class="row" data-i="'+SUBS.indexOf(r)+'">'+
+      '<td class="no">'+esc(r.no||'—')+'</td>'+
+      '<td><b>'+esc(r.nick)+'</b><br><span style="color:var(--dim);font-size:12.5px">'+
+        esc(r.real)+'</span></td>'+
+      '<td>'+esc(r.cls)+'</td>'+
+      '<td class="hide-s">'+esc(r.assignment)+'</td>'+
+      '<td><span class="pill '+r.band+'">'+res+'</span></td>'+
+      '<td class="hide-s">'+(r.reading||'—')+'</td>'+
+      '<td>'+(flags||'<span style="color:var(--dim)">—</span>')+'</td>'+
+      '<td><input class="mark" data-a="'+esc(r.attemptId)+'" value="'+
+        esc(MARKS[r.attemptId]||'')+'" placeholder="—"></td>'+
+      '</tr>';
+  }).join('');
+  document.getElementById('none').style.display = rows.length?'none':'block';
+
+  Array.prototype.forEach.call(tb.querySelectorAll('tr.row'),function(tr){
+    tr.onclick=function(e){
+      if(e.target.classList.contains('mark')) return;
+      openDetail(SUBS[+tr.getAttribute('data-i')]);
+    };
+  });
+  Array.prototype.forEach.call(tb.querySelectorAll('.mark'),function(inp){
+    inp.onclick=function(e){ e.stopPropagation(); };
+    inp.oninput=function(){ MARKS[inp.getAttribute('data-a')]=inp.value; };
+  });
+}
+
+/* ---------- one student's paper ---------- */
+function openDetail(r){
+  var sure=['','guessing','fairly sure','confident'];
+  var body = r.items.map(function(it){
+    if(r.type==='quiz'){
+      return '<div class="qa '+(it.isCorrect?'high':'low')+'">'+
+        '<div class="q">'+esc(it.segment)+(it.kind==='recap'?' · looking back':'')+'</div>'+
+        '<div class="a">'+esc(it.question)+'</div>'+
+        '<div class="foot"><span>'+(it.isCorrect?'Correct':'Chose: '+esc(it.chosenText||'nothing'))+'</span>'+
+        (it.isCorrect?'':'<span class="miss">Answer: '+esc(it.correctText)+'</span>')+'</div></div>';
+    }
+    var band = it.band || (it.coverage>=67?'high':it.coverage>=34?'mid':'low');
+    var missed=(it.keywords||[]).filter(function(k){ return (it.keywordsHit||[]).indexOf(k)<0; });
+    return '<div class="qa '+band+'">'+
+      '<div class="q">'+esc(it.question)+'</div>'+
+      '<div class="a">'+markUp(it.answer||'(nothing written)', it.keywordsHit||[])+'</div>'+
+      '<div class="foot">'+
+        '<span>'+(it.coverage||0)+'% of the ideas</span>'+
+        '<span>'+(it.wordCount||0)+' words</span>'+
+        (it.confidence?'<span>they felt '+sure[it.confidence]+'</span>':'')+
+        (it.secondsOnSegment?'<span>'+it.secondsOnSegment+'s on this part</span>':'')+
+        (missed.length?'<span class="miss">missing: '+esc(missed.slice(0,6).join(', '))+'</span>':'')+
+      '</div></div>';
+  }).join('');
+
+  var warn='';
+  if(!r.verified) warn+='<span class="flag">typed their own name — check who this is</span>';
+  if(r.rushed.length) warn+='<span class="flag warn">left '+r.rushed.length+
+    ' part'+(r.rushed.length===1?'':'s')+' in under 12 seconds</span>';
+
+  document.getElementById('sheet').innerHTML =
+    '<div class="hd"><div><h2>'+esc(r.nick)+'</h2>'+
+      '<div class="who">'+esc(r.real)+' · '+esc(r.cls)+
+      (r.no?' · number '+esc(r.no):'')+'</div></div>'+
+      '<div><input class="mark" id="detailMark" value="'+esc(MARKS[r.attemptId]||'')+
+      '" placeholder="mark"></div></div>'+
+    '<div class="meta">'+
+      '<span>'+esc(r.assignment)+'</span>'+
+      '<span>'+(r.type==='quiz' ? (r.score+' / '+r.total) : (r.percent+'% of the ideas'))+'</span>'+
+      '<span>'+(r.reading||r.minutes||0)+' minutes</span>'+
+      (r.looked.length?'<span>looked up '+r.looked.length+' word'+(r.looked.length===1?'':'s')+'</span>':'')+
+      (r.vocab?'<span>word check '+r.vocab.right+'/'+r.vocab.total+'</span>':'')+
+      warn+
+    '</div>'+ body +
+    (r.looked.length ? '<div class="meta" style="margin-top:20px"><span>They looked up: '+
+      esc(r.looked.join(', '))+'</span></div>' : '');
+
+  document.getElementById('detail').classList.add('on');
+  var dm=document.getElementById('detailMark');
+  dm.oninput=function(){ MARKS[r.attemptId]=dm.value; draw(); };
+}
+
+/* ---------- exports ---------- */
+function toCsv(){
+  var head=['StudentNo','Nickname','RealName','Class','Assignment','Type','Score','Total',
+            'Percent','Band','MinutesReading','Rushed','Verified','WordsLookedUp','TeacherMark'];
+  var rows=filtered().map(function(r){
+    return [r.no,r.nick,r.real,r.cls,r.assignment,r.type,
+            r.score==null?'':r.score, r.total, r.percent, r.band,
+            r.reading, r.rushed.join(' '), r.verified?'yes':'no',
+            r.looked.length, MARKS[r.attemptId]||''];
+  });
+  return [head].concat(rows).map(function(row){
+    return row.map(function(c){
+      c=String(c==null?'':c);
+      return /[",\n]/.test(c) ? '"'+c.replace(/"/g,'""')+'"' : c;
+    }).join(',');
+  }).join('\n');
+}
+function download(name, text, mime){
+  var blob=new Blob([text],{type:mime||'text/plain;charset=utf-8'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a'); a.href=url; a.download=name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); },1200);
+}
+
+/* ---------- wiring ---------- */
+function refreshFilters(){
+  var cls={}, asg={};
+  SUBS.forEach(function(r){ cls[r.cls]=1; asg[r.assignment]=1; });
+  var fc=document.getElementById('fClass'), fa=document.getElementById('fAssign');
+  var keep=fc.value, keepA=fa.value;
+  fc.innerHTML='<option value="">All classes</option>'+
+    Object.keys(cls).sort().map(function(c){return '<option>'+esc(c)+'</option>'}).join('');
+  fa.innerHTML='<option value="">All assignments</option>'+
+    Object.keys(asg).sort().map(function(c){return '<option>'+esc(c)+'</option>'}).join('');
+  fc.value=keep; fa.value=keepA;
+}
+
+function addFiles(list){
+  var pending=list.length, bad=0;
+  if(!pending) return;
+  Array.prototype.forEach.call(list, function(f){
+    var fr=new FileReader();
+    fr.onload=function(){
+      var res=ingest(fr.result, f.name);
+      if(!res.ok) bad++;
+      if(--pending===0) done();
+    };
+    fr.onerror=function(){ bad++; if(--pending===0) done(); };
+    fr.readAsText(f);
+  });
+  function done(){
+    /* the same student sending twice should not appear twice */
+    var seen={}, keep=[];
+    SUBS.slice().reverse().forEach(function(r){
+      if(seen[r.attemptId]) return;
+      seen[r.attemptId]=1; keep.unshift(r);
+    });
+    SUBS=keep;
+    document.getElementById('app').style.display = SUBS.length?'block':'none';
+    document.getElementById('drop').style.padding = SUBS.length?'20px':'44px 26px';
+    refreshFilters(); draw();
+    if(bad) alert(bad+' file'+(bad===1?' was':'s were')+" not a submission from the reader, so "+
+      (bad===1?'it was':'they were')+' skipped.');
+  }
+}
+
+document.getElementById('pick').onclick=function(){ document.getElementById('files').click(); };
+document.getElementById('files').onchange=function(e){ addFiles(e.target.files); e.target.value=''; };
+var dz=document.getElementById('drop');
+['dragenter','dragover'].forEach(function(k){
+  dz.addEventListener(k,function(e){ e.preventDefault(); dz.classList.add('over'); }); });
+['dragleave','drop'].forEach(function(k){
+  dz.addEventListener(k,function(e){ e.preventDefault(); dz.classList.remove('over'); }); });
+dz.addEventListener('drop',function(e){ addFiles(e.dataTransfer.files); });
+
+['fClass','fAssign','fBand'].forEach(function(id){
+  document.getElementById(id).onchange=draw; });
+document.getElementById('fText').oninput=draw;
+document.getElementById('btnCsv').onclick=function(){
+  download('marks.csv', toCsv(), 'text/csv;charset=utf-8'); };
+document.getElementById('btnClear').onclick=function(){
+  if(!confirm('Clear everything loaded here? Your marks go too.')) return;
+  SUBS=[]; MARKS={}; document.getElementById('app').style.display='none';
+  document.getElementById('drop').style.padding='44px 26px'; };
+document.getElementById('btnClose').onclick=function(){
+  document.getElementById('detail').classList.remove('on'); };
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape') document.getElementById('detail').classList.remove('on'); });
+</script>
+</body>
+</html>
