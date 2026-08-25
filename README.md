@@ -69,3 +69,11 @@ Ten were auditioned; two were kept.
 
 Run `TRY-VOICES.bat` to hear the alternatives; `MAKE-VOICES.bat` regenerates
 narration after editing `tts_manifest.json`.
+
+## Licence
+
+MIT for the code. See [LICENSE](LICENSE).
+
+Generated images and audio are not covered. Narration goes through edge-tts,
+whose Microsoft endpoint terms do not permit redistribution. See
+[LICENSE-ASSETS](LICENSE-ASSETS).
