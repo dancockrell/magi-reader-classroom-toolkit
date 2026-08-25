@@ -72,8 +72,4 @@ narration after editing `tts_manifest.json`.
 
 ## Licence
 
-MIT for the code. See [LICENSE](LICENSE).
-
-Generated images and audio are not covered. Narration goes through edge-tts,
-whose Microsoft endpoint terms do not permit redistribution. See
-[LICENSE-ASSETS](LICENSE-ASSETS).
+MIT. See [LICENSE](LICENSE).
