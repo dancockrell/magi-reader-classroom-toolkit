@@ -19,17 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-## Assets
-
-The licence above covers the **source code only**.
-
-Images, sprite frames, audio and narration in this repository are generated
-works and are **not licensed for reuse**. All rights reserved.
-
-Narration produced through `edge-tts` reaches a Microsoft endpoint intended
-for the Edge browser rather than for third-party programmatic use, and is not
-redistributed under this licence. For distribution, regenerate it through a
-service whose terms permit it.
