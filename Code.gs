@@ -749,7 +749,6 @@ function addSampleRoster(){
 /* ============================================================
    CALLED FROM THE CHECK-IN PAGE (google.script.run)
    ============================================================ */
-function getRosterForClass(klass){ return rosterFor(klass); }
 function lookupForCheckin(klass, no){ return lookupStudent(klass, no); }
 
 function submitCheckin(payload){
