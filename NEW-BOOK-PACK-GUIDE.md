@@ -1,5 +1,7 @@
 # Adding another book
 
+> **Legacy classroom guide.** This applies only to the standalone toolkit preserved here. New Magi Reader work follows the [solo-reader direction](https://github.com/dancockrell/magi-reader-engine). Do not use this guide to add assessment, teacher, or submission requirements to that product. See [the repository status](README.md).
+
 The reader is built in two halves. The **engine** — reading modes, the guide, voices,
 grading, the storyboard, the Sheets connection — never changes. The **book pack** is the
 part you write. Everything for *The Raven* sits between two clearly marked comment blocks

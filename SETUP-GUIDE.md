@@ -1,5 +1,7 @@
 # Classroom system — setup guide
 
+> **Legacy classroom guide.** This applies only to the standalone toolkit preserved here. New Magi Reader work follows the [solo-reader direction](https://github.com/dancockrell/magi-reader-engine). Do not use this guide to add assessment, teacher, or submission requirements to that product. See [the repository status](README.md).
+
 Five pieces that fit together:
 
 ```

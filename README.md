@@ -1,7 +1,8 @@
-# Raven Classroom
+# Magi Reader Classroom Toolkit — Historical Reference
 
-Older classroom machinery that grew into [Magi Reader](https://github.com/dancockrell/magi-reader-engine).
-Still useful if you want the single-file pieces.
+This repository preserves the earlier standalone classroom machinery that grew into [Magi Reader](https://github.com/dancockrell/magi-reader-engine). Magi Reader now targets a polished solo reading experience; its README identifies the redesign and implementation status.
+
+**These classroom and evaluation workflows are superseded as Magi Reader product direction.** The check-in pages, marking console, gradebook, and Apps Script remain here as reusable historical components and development evidence. Their presence does not make them requirements for the current reader. This is a documentation status, not a claim that GitHub has archived the repository.
 
 | File | What it does |
 |---|---|
